@@ -18,7 +18,7 @@ Tray-only app: no main window, no sidebar, no login. Quick Drop is the whole UI.
 
 - `NimbusApp.swift` (~200): `@main NimbusMain` (plain `NSApplication`, no SwiftUI scene), `AppDelegate` (status item, menu, Preferences window, Quick Drop hotkey, Sparkle).
 - `L10n.swift` (~30): `Bundle.l10n` (SwiftPM `Bundle.module` / app `Bundle.main`) and `l10nSelfCheck()`. Localization: `Resources/Localizable.xcstrings` (en + pt-BR). Add a string: use `Text("key", bundle: .l10n)` or `String(localized: "key", bundle: .l10n)` (English text is the key), add the key with en + pt-BR `translated` values (plural variations for counts); tool names stay two words.
-- `GlassBackground.swift` (90): Liquid Glass on macOS 26, vibrancy fallback.
+- `GlassBackground.swift` (90): vibrancy (`NSVisualEffectView`, always active), opaque under Reduce Transparency; not Liquid Glass, which greys out when the panel loses key.
 - `PreferencesView.swift` (~150): tabs General (launch at login, shortcut, version/update) and Quick Drop (default option per tool: compression level, convert format, favicon margin).
 - `UpdateChecker.swift` (80): Sparkle `AppUpdater`, `UpdateIndicator`.
 - `LaunchAtLogin.swift` (37): `SMAppService` toggle.
@@ -26,11 +26,11 @@ Tray-only app: no main window, no sidebar, no login. Quick Drop is the whole UI.
 
 ## Tools and Quick Drop
 
-- `ToolCatalog.swift` (~20): `NimbusTool`, `ToolCatalog` (the six tools: to-webp, to-webm, ico, trim-image, convert, video-convert).
+- `ToolCatalog.swift` (~20): `NimbusTool`, `ToolCatalog` (the seven tools: to-webp, to-webm, ico, trim-image, resize-image, convert, video-convert).
 - `ToolRunner.swift` (~100): `ToolOption`, `ToolChoice` (rows of the option list, Preferences default), `ToolRunner` protocol, `EngineToolRunner` (tool id -> engine).
 - `FileAcceptance.swift` (77): accepted `UTType`s and size limits per input kind.
 - `FileThumbnailImage.swift` (48): thumbnail preview.
-- `QuickDropPanel.swift` (~300) / `QuickDropView.swift` (~450): the popup (6 wells), option list (Up/Down/Return/Esc via the panel), run list, preference keys, `QuickDropEdge` (popup flush against the top/left/bottom/right screen edge, set in Preferences).
+- `QuickDropPanel.swift` (~300) / `QuickDropView.swift` (~450): the popup (7 wells), option list (Up/Down/Return/Esc via the panel), run list, preference keys, `QuickDropEdge` (popup flush against the top/left/bottom/right screen edge, set in Preferences).
 
 ## Engines (`Sources/Nimbus/Engines/`)
 
@@ -38,12 +38,12 @@ Native Swift ports of the old Node tools; no UI (video shells out to the bundled
 
 - `EngineSupport.swift`: `CompressionLevel` (low/high/lossless), `EngineError`, `EngineIO` (size limits, content sniffing via ImageIO, decode/encode, unique output name).
 - `WebPCodec.swift`: libwebp encoder wrapper.
-- `ImageCompressor.swift`, `ImageConverter.swift`, `ImageTrimmer.swift`, `FaviconMaker.swift` (zip of favicons), `VideoConverter.swift` (MP4/MOV via AVAssetExportSession H.264, WebM delegates to VideoCompressor), `VideoCompressor.swift` (always WebM: VP9 + Opus through the bundled LGPL ffmpeg run as a `Process`; binary at `Resources/ffmpeg`, rebuilt by `Tools/build-ffmpeg.sh`).
+- `ImageCompressor.swift`, `ImageConverter.swift`, `ImageTrimmer.swift`, `ImageResizer.swift` (width/height in px, keeps proportions), `FaviconMaker.swift` (zip of favicons), `VideoConverter.swift` (MP4/MOV via AVAssetExportSession H.264, WebM delegates to VideoCompressor), `VideoCompressor.swift` (always WebM: VP9 + Opus through the bundled LGPL ffmpeg run as a `Process`; binary at `Resources/ffmpeg`, rebuilt by `Tools/build-ffmpeg.sh`).
 - `EnginesSelfCheck.swift`: `enginesSelfCheck()`, run from a scratch harness.
 
 ## Docs and memory
 
-- `docs/tool-inputs.md`: the six tools and their options.
+- `docs/tool-inputs.md`: the tools and their options.
 - Rules and lessons: auto memory, `~/.claude/projects/-Users-carlos-Projetos-Treendz-nimbus-swift/memory/` (see CLAUDE.md).
 - `docs/memory/archive/`: old workboard / feature-spec snapshots. Do not read routinely.
 

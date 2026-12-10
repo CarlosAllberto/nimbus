@@ -273,6 +273,9 @@ final class QuickDropPanelController {
         panel.level = edge == .top ? .statusBar : .floating
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
         panel.isReleasedWhenClosed = false
+        // NSPanel hides when Nimbus deactivates (once a file importer or launch
+        // made it active), so a click elsewhere hid a run in progress.
+        panel.hidesOnDeactivate = false
         // The system's own show animation zooms the window from its centre;
         // together with the slide in `QuickDropView` it read as a diagonal.
         panel.animationBehavior = .none
