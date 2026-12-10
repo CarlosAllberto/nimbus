@@ -56,6 +56,11 @@ func enginesSelfCheck() async throws -> [String] {
     try expect(tw < 400 && th < 300 && tw >= 320 && th >= 220, "trim gave \(tw)x\(th)")
     report.append("Trim: 400x300 -> \(tw)x\(th)")
 
+    // Resize keeps the proportions: 400x300 by height 150 -> 200x150.
+    let resized = try await ImageResizer.run(input: png, axis: .height, pixels: 150)
+    try expect(try dimensions(resized) == (200, 150), "resize gave \(try dimensions(resized))")
+    report.append("Resize: 400x300 -> 200x150")
+
     // ICO header: reserved 0, type 1, one image, 32x32, PNG payload at offset 22.
     let zip = try await FaviconMaker.run(input: png, safeMargin: true)
     try expect(try Data(contentsOf: zip).prefix(2) == Data("PK".utf8), "favicon archive isn't a zip")

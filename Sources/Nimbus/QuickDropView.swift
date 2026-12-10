@@ -106,6 +106,18 @@ struct QuickDropPending {
     let files: [URL]
     let choices: [ToolChoice]
     var selection: Int
+    /// Typed in the option list of tools that take a size (Resize Image).
+    var pixelsText = String(ImageResizer.defaultPixels)
+
+    /// The selected choice, with the typed size filled in.
+    var option: ToolOption? {
+        guard !choices.isEmpty else { return nil }
+        let option = choices[selection].option
+        if case let .resize(axis, _) = option {
+            return .resize(axis, pixels: Int(pixelsText) ?? ImageResizer.defaultPixels)
+        }
+        return option
+    }
 }
 
 /// A drop that's in flight: which tool it's running, and each file's own
@@ -151,7 +163,10 @@ struct QuickDropView: View {
                 QuickDropRunList(tool: run.tool, acceptance: run.acceptance, items: run.items)
                     .transition(.opacity)
             } else if let pending = session.pending {
-                QuickDropOptionList(pending: pending) { index in
+                QuickDropOptionList(pending: pending, pixelsText: Binding(
+                    get: { session.pending?.pixelsText ?? "" },
+                    set: { session.pending?.pixelsText = String($0.filter(\.isNumber).prefix(5)) }
+                )) { index in
                     session.pending?.selection = index
                     session.confirm()
                 }
@@ -228,7 +243,7 @@ struct QuickDropView: View {
     /// rather than the whole run waiting to report anything.
     @MainActor
     private func process(_ pending: QuickDropPending, acceptance: FileAcceptance) async {
-        let option = pending.choices.isEmpty ? nil : pending.choices[pending.selection].option
+        let option = pending.option
         let sourceURLs = run?.items.map(\.url) ?? []
 
         for (index, sourceURL) in sourceURLs.enumerated() {
@@ -278,7 +293,10 @@ private enum QuickDropError: LocalizedError {
 /// panel (`QuickDropSession.handleKey`); clicking a row works too.
 private struct QuickDropOptionList: View {
     let pending: QuickDropPending
+    @Binding var pixelsText: String
     let onChoose: (Int) -> Void
+
+    @FocusState private var pixelsFocused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -317,6 +335,22 @@ private struct QuickDropOptionList: View {
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
+            }
+
+            if pending.tool.id == "resize-image" {
+                HStack {
+                    Text("Size", bundle: .l10n).font(.callout)
+                    Spacer(minLength: 0)
+                    // Return is taken by the panel to run, so read the text, not a committed value.
+                    TextField(String(ImageResizer.defaultPixels), text: $pixelsText)
+                        .textFieldStyle(.roundedBorder)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 72)
+                        .focused($pixelsFocused)
+                        .accessibilityLabel(Text("Size in pixels", bundle: .l10n))
+                    Text(verbatim: "px").font(.callout).foregroundStyle(.secondary)
+                }
+                .onAppear { DispatchQueue.main.async { pixelsFocused = true } }
             }
 
             Text("↑↓ choose · Return run · Esc cancel", bundle: .l10n)

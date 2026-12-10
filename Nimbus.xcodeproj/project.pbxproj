@@ -30,6 +30,7 @@
 		A10000000000000000000222 /* ImageCompressor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000202 /* ImageCompressor.swift */; };
 		A10000000000000000000223 /* ImageConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000203 /* ImageConverter.swift */; };
 		A10000000000000000000224 /* ImageTrimmer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000204 /* ImageTrimmer.swift */; };
+		A10000000000000000000261 /* ImageResizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000260 /* ImageResizer.swift */; };
 		A10000000000000000000225 /* FaviconMaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000205 /* FaviconMaker.swift */; };
 		A10000000000000000000228 /* VideoConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000208 /* VideoConverter.swift */; };
 		A10000000000000000000226 /* VideoCompressor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000206 /* VideoCompressor.swift */; };
@@ -63,6 +64,7 @@
 		A10000000000000000000202 /* ImageCompressor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCompressor.swift; sourceTree = "<group>"; };
 		A10000000000000000000203 /* ImageConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageConverter.swift; sourceTree = "<group>"; };
 		A10000000000000000000204 /* ImageTrimmer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageTrimmer.swift; sourceTree = "<group>"; };
+		A10000000000000000000260 /* ImageResizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageResizer.swift; sourceTree = "<group>"; };
 		A10000000000000000000205 /* FaviconMaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaviconMaker.swift; sourceTree = "<group>"; };
 		A10000000000000000000208 /* VideoConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoConverter.swift; sourceTree = "<group>"; };
 		A10000000000000000000206 /* VideoCompressor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoCompressor.swift; sourceTree = "<group>"; };
@@ -133,6 +135,7 @@
 				A10000000000000000000202 /* ImageCompressor.swift */,
 				A10000000000000000000203 /* ImageConverter.swift */,
 				A10000000000000000000204 /* ImageTrimmer.swift */,
+				A10000000000000000000260 /* ImageResizer.swift */,
 				A10000000000000000000205 /* FaviconMaker.swift */,
 				A10000000000000000000206 /* VideoCompressor.swift */,
 				A10000000000000000000208 /* VideoConverter.swift */,
@@ -247,6 +250,7 @@
 				A10000000000000000000222 /* ImageCompressor.swift in Sources */,
 				A10000000000000000000223 /* ImageConverter.swift in Sources */,
 				A10000000000000000000224 /* ImageTrimmer.swift in Sources */,
+				A10000000000000000000261 /* ImageResizer.swift in Sources */,
 				A10000000000000000000225 /* FaviconMaker.swift in Sources */,
 				A10000000000000000000226 /* VideoCompressor.swift in Sources */,
 				A10000000000000000000228 /* VideoConverter.swift in Sources */,

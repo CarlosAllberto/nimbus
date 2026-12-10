@@ -27,6 +27,13 @@ Enter confirma, Esc cancela); o padrão vem das Preferências.
 - Arquivo: imagem (vários), sem opções
 - Saída: PNG
 
+### Resize Image (`resize-image`)
+
+- Arquivo: imagem (vários)
+- Eixo: largura ou altura; o outro lado segue a proporção
+- Tamanho em pixels: digitado na lista de opções, padrão 240 (máx. 16384)
+- Saída: JPEG e WebP mantêm o formato, o resto vira PNG
+
 ### Image Converter (`convert`)
 
 - Arquivo: imagem (vários)

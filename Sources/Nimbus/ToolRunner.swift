@@ -26,6 +26,7 @@ enum ToolOption: Sendable, Hashable {
     case format(ImageConverter.Format)
     case videoFormat(VideoConverter.Format)
     case safeMargin(Bool)
+    case resize(ImageResizer.Axis, pixels: Int)
 }
 
 /// One row of the option list.
@@ -49,6 +50,9 @@ extension NimbusTool {
         case "ico":
             [ToolChoice(title: String(localized: "No margin", bundle: .l10n), detail: String(localized: "Icon fills the square", bundle: .l10n), option: .safeMargin(false)),
              ToolChoice(title: String(localized: "Safe margin", bundle: .l10n), detail: String(localized: "Room for rounded tabs", bundle: .l10n), option: .safeMargin(true))]
+        case "resize-image":
+            [ToolChoice(title: String(localized: "Width", bundle: .l10n), detail: String(localized: "Height follows the proportions", bundle: .l10n), option: .resize(.width, pixels: ImageResizer.defaultPixels)),
+             ToolChoice(title: String(localized: "Height", bundle: .l10n), detail: String(localized: "Width follows the proportions", bundle: .l10n), option: .resize(.height, pixels: ImageResizer.defaultPixels))]
         default:
             []
         }
@@ -96,6 +100,8 @@ struct EngineToolRunner: ToolRunner {
         case ("to-webm", _): try await VideoCompressor.run(input: file)
         case let ("ico", .safeMargin(margin)?): try await FaviconMaker.run(input: file, safeMargin: margin)
         case ("ico", _): try await FaviconMaker.run(input: file)
+        case let ("resize-image", .resize(axis, pixels)?): try await ImageResizer.run(input: file, axis: axis, pixels: pixels)
+        case ("resize-image", _): try await ImageResizer.run(input: file, axis: .width, pixels: ImageResizer.defaultPixels)
         case ("trim-image", _): try await ImageTrimmer.run(input: file)
         case let ("convert", .format(format)?): try await ImageConverter.run(input: file, format: format)
         case ("convert", _): try await ImageConverter.run(input: file, format: .png)

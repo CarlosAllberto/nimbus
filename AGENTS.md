@@ -44,8 +44,8 @@ file.
   owns the status item/menu (Quick Drop, Check for Updates, Preferences,
   Quit), the Preferences `NSWindow`, the Quick Drop global hotkey (⌥Q) and
   Sparkle (started only inside a real `.app`).
-- **`ToolCatalog.swift`** — static catalog of the six `NimbusTool`s
-  (to-webp, to-webm, ico, trim-image, convert, video-convert). Each is one Quick Drop well.
+- **`ToolCatalog.swift`** — static catalog of the seven `NimbusTool`s
+  (to-webp, to-webm, ico, trim-image, resize-image, convert, video-convert). Each is one Quick Drop well.
 - **`QuickDropPanel.swift` / `QuickDropView.swift`** — the popup, a
   non-activating HUD panel forced to dark appearance over
   `GlassBackground(.prominent)`. Dropping on a well shows an option list
@@ -58,7 +58,7 @@ file.
 - **`ToolRunner.swift`** — `ToolOption`/`ToolChoice` and `EngineToolRunner`,
   which maps each tool to its engine.
 - **`Engines/`** — native Swift engines (`ImageCompressor`, `VideoCompressor`
-  (WebM via the bundled ffmpeg), `FaviconMaker`, `ImageTrimmer`, `ImageConverter`, `VideoConverter`) on ImageIO,
+  (WebM via the bundled ffmpeg), `FaviconMaker`, `ImageTrimmer`, `ImageResizer`, `ImageConverter`, `VideoConverter`) on ImageIO,
   AVFoundation and libwebp. No sidecar. The one exception is
   `Resources/ffmpeg`, an LGPL-only static build (VP9 + Opus, WebM out) that
   `VideoCompressor` runs as a `Process`; rebuild it with
